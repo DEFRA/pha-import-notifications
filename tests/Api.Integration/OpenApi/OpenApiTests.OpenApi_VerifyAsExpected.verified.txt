@@ -1996,8 +1996,7 @@
             "nullable": true
           },
           "data": {
-            "description": "List of identifiers and their keys",
-            "nullable": true
+            "description": "List of identifiers and their keys"
           },
           "isPlaceOfDestinationThePermanentAddress": {
             "type": "boolean",

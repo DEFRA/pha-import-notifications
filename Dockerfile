@@ -1,18 +1,22 @@
 ﻿# Base dotnet image
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS base
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1 AS base
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
 
 # Add curl to template.
 # CDP PLATFORM HEALTHCHECK REQUIREMENT
+# Remove Pebble (unused service manager in the Ubuntu base image) whose embedded
+# Go stdlib is flagged as vulnerable. Not managed by dpkg, so apt can't patch it.
 RUN apt update && \
     apt upgrade -y && \
     apt --no-install-recommends install curl -y && \
     apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+    rm -rf /var/lib/apt/lists/* && \
+    rm -f /usr/bin/pebble && \
+    rm -rf /var/lib/pebble
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 
 ARG VACUUM_VERSION=0.25.0
 WORKDIR /tmp/vacuum
@@ -46,7 +50,7 @@ COPY tests tests
 RUN dotnet csharpier check .
 
 RUN dotnet build src/Api/Api.csproj --no-restore -c Release
-RUN dotnet swagger tofile --output openapi.json ./src/Api/bin/Release/net10.0/Defra.PhaImportNotifications.Api.dll v1
+RUN dotnet swagger tofile --output openapi.json ./src/Api/bin/Release/net11.0/Defra.PhaImportNotifications.Api.dll v1
 RUN vacuum lint -d -r .vacuum.yml openapi.json
 
 RUN dotnet test --no-restore tests/PhaImportNotifcations.Tests.csproj

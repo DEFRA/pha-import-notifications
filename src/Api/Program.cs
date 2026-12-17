@@ -218,7 +218,6 @@ static WebApplication BuildWebApplication(WebApplicationBuilder builder)
     });
     app.UseReDoc(options =>
     {
-        options.ConfigObject.ExpandResponses = "200";
         options.DocumentTitle = "PHA Import Notifications";
         options.RoutePrefix = "redoc";
         options.SpecUrl = "/.well-known/openapi/v1/openapi.json";
