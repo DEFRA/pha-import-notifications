@@ -50,7 +50,7 @@ COPY tests tests
 RUN dotnet csharpier check .
 
 RUN dotnet build src/Api/Api.csproj --no-restore -c Release
-RUN dotnet swagger tofile --output openapi.json ./src/Api/bin/Release/net10.0/Defra.PhaImportNotifications.Api.dll v1
+RUN dotnet swagger tofile --output openapi.json ./src/Api/bin/Release/net11.0/Defra.PhaImportNotifications.Api.dll v1
 RUN vacuum lint -d -r .vacuum.yml openapi.json
 
 RUN dotnet test --no-restore tests/PhaImportNotifcations.Tests.csproj
